@@ -1,0 +1,32 @@
+﻿@model IEnumerable<GestaoDeBiblioteca.Models.Emprestimo>
+
+<h2>Lista de Emprestimos</h2>
+<a asp-action="Create" class="btn btn-outline-primary">Novo Emprestimo</a>
+<br />
+<table class="table">
+    <thead>
+        <tr>
+            <th>Livro</th>
+            <th>Aluno</th>
+            <th>Data De Emprestimo</th>
+            <th>Data de Devolução</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.Livro.Titulo)</td>
+                <td>@Html.DisplayFor(modelItem => item.Aluno.Nome)</td>
+                <td>@Html.DisplayFor(modelItem => item.DataEmprestimo)</td>
+                <td>@Html.DisplayFor(modelItem => item.DataDevolucao)</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-primary">Editar</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger">Deletar</a>
+                    <a asp-action="Devolver" asp-route-id="@item.Id" class="btn btn-success">Devolver</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

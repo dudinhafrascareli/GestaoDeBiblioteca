@@ -1,0 +1,31 @@
+﻿@model IEnumerable<Livro>
+
+<h2>Lista de Livros</h2>
+<a asp-action="Create" class="btn btn-outline-primary">Novo Livro</a>
+<br />
+<table class="table">
+    <thead>
+        <tr>
+            <th>Titulo</th>
+            <th>Autor</th>
+            <th>Ano de Publicação</th>
+            <th>Estoque</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.Titulo)</td>
+                <td>@Html.DisplayFor(modelItem => item.Autor)</td>
+                <td>@Html.DisplayFor(modelItem => item.AnoPublicacao)</td>
+                <td>@Html.DisplayFor(modelItem => item.Estoque)</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-primary">Editar</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger">Deletar</a>
+
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
